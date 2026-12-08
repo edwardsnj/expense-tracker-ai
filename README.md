@@ -1,0 +1,44 @@
+# Ledgerly — Expense Tracker
+
+A personal expense tracker built with Next.js 14 (App Router), TypeScript and Tailwind CSS. Data is stored in your browser's `localStorage`.
+
+## Running it
+
+Requires **Node.js 18.17+** (20 LTS recommended) — https://nodejs.org
+
+```bash
+npm install
+npm run dev          # http://localhost:3000
+```
+
+Production build:
+
+```bash
+npm run build
+npm start
+```
+
+## Features
+
+- **Dashboard** — total spending, this month (with % change vs last month), daily average, top category; a 6‑month spending bar chart; category breakdown (this month / all time); recent expenses.
+- **Expenses page** — search, category filter, date range (with presets: This month, Last month, Last 30 days, This year), sorting, running total of the filtered set.
+- **Add / edit** in a modal form with validation (amount > 0 with ≤ 2 decimals, no future dates, required description ≤ 120 chars).
+- **Delete** with an *Undo* toast; *Delete all* with a confirmation dialog.
+- **CSV export** of whatever is currently filtered (Excel‑friendly, formula‑injection safe).
+- Loading skeletons, toasts, error banners for storage failures, responsive layout (sidebar on desktop, bottom nav on mobile), syncing across open tabs.
+
+## Project structure
+
+```
+src/
+  app/            layout, dashboard (page.tsx), expenses/page.tsx, error & 404 pages
+  components/     AppShell (nav + add/edit modal), ExpenseForm, ExpenseList, ExpenseFilters,
+                  SummaryCards, MonthlyChart, CategoryChart, Modal, ConfirmDialog, …
+  hooks/          useExpenses (state + localStorage), useToast, useDeleteWithUndo
+  lib/            types, formatting, analytics, CSV, storage, sample data
+```
+
+## Notes
+
+- Data lives only in the current browser profile. Clearing site data deletes it — export a CSV for backup.
+- Currency is USD (`src/lib/format.ts`); categories are defined in `src/lib/types.ts`.
