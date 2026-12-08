@@ -1,5 +1,7 @@
 # Ledgerly — Expense Tracker
 
+> **Demo project for a course.** This app was built as a teaching example. It is not a maintained product, and it isn't intended for production use: there are no user accounts or backend, and all data stays in your browser.
+
 A personal expense tracker built with Next.js 14 (App Router), TypeScript and Tailwind CSS. Data is stored in your browser's `localStorage`.
 
 ## Running it

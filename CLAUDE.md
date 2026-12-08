@@ -2,6 +2,18 @@
 
 Ledgerly: a client-only expense tracker. Next.js 14 App Router, TypeScript (strict), Tailwind 3. Data lives in `localStorage`; there is no backend. What the app does is in [Requirements.md](Requirements.md); how to run it is in [README.md](README.md).
 
+## Current status (as of 2026-12-08)
+
+- **Purpose:** a demo project for a course, not a maintained product. The README says so; keep that notice.
+- **Features:** everything in [Requirements.md](Requirements.md) §3 is implemented.
+- **Build:** `npm run build` passes with no errors or warnings. Production smoke test: `/` and `/expenses` return 200, and unknown routes return 404.
+- **Not yet verified:** there are no automated tests, and no one has clicked through the UI in a browser yet (forms, charts, filters, CSV export, persistence). Treat UI behavior as untested until someone has.
+- **Repository:** public at https://github.com/edwardsnj/expense-tracker-ai. Branch `main` tracks `origin/main`, and pushes authenticate through the GitHub CLI (`gh auth setup-git`).
+- **Line endings:** `.gitattributes` forces LF for all text files.
+- **Open items:**
+  - The README's course notice doesn't name the course yet.
+  - Commits use the author email `edwardsnj@gmail.com`, which is public in this repo; the owner may switch to a GitHub `noreply` address.
+
 ## Commands
 
 - `npm run dev`: dev server on http://localhost:3000
