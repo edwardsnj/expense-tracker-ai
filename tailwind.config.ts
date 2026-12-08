@@ -1,9 +1,16 @@
 import type { Config } from "tailwindcss";
+import defaultTheme from "tailwindcss/defaultTheme";
 
 const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
+      fontFamily: {
+        // Inter first, then real system sans-serif fonts. Firefox draws <select>
+        // dropdowns outside the page, where web fonts aren't available; without
+        // these fallbacks the menu items render in the default serif font.
+        sans: ["var(--font-inter)", ...defaultTheme.fontFamily.sans],
+      },
       colors: {
         brand: {
           50: "#eef2ff",

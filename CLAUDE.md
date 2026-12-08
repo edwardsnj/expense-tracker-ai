@@ -7,7 +7,7 @@ Ledgerly: a client-only expense tracker. Next.js 14 App Router, TypeScript (stri
 - **Purpose:** a demo project for a course, not a maintained product. The README says so; keep that notice.
 - **Features:** everything in [Requirements.md](Requirements.md) §3 is implemented.
 - **Build:** `npm run build` passes with no errors or warnings. Production smoke test: `/` and `/expenses` return 200, and unknown routes return 404.
-- **Not yet verified:** there are no automated tests, and no one has clicked through the UI in a browser yet (forms, charts, filters, CSV export, persistence). Treat UI behavior as untested until someone has.
+- **Browser testing:** the app has been tried by hand in Firefox. That found serif text in the filter dropdown menus, now fixed (see "Fonts" below). It hasn't been tested in Chrome, Safari, or on mobile devices. There are no automated tests.
 - **Repository:** public at https://github.com/edwardsnj/expense-tracker-ai. Branch `main` tracks `origin/main`, and pushes authenticate through the GitHub CLI (`gh auth setup-git`).
 - **Line endings:** `.gitattributes` forces LF for all text files.
 - **Open items:**
@@ -51,6 +51,10 @@ Ledgerly: a client-only expense tracker. Next.js 14 App Router, TypeScript (stri
 - The charts are hand-written SVG/CSS (`MonthlyChart`, `CategoryChart`), on purpose: there is no chart library. Keep runtime dependencies to `next`, `react`, `react-dom`.
 - Category colors in `lib/categories.ts` are slots 1–6, in fixed order, of a palette validated for colorblind readers. Don't pick new hues by eye. Labels and values use text colors, never the series color.
 - `MonthlyChart` is single-series, so it uses one color (`#257de0`). The top corners are rounded and the bottom is square on the baseline, with hit areas larger than the bars.
+
+### Fonts
+- Inter is loaded with `next/font` as the CSS variable `--font-inter` (on `<html>`). Tailwind's `font-sans` is `var(--font-inter)` followed by the default system sans-serif stack, and `<body>` uses `font-sans`.
+- Don't switch back to `inter.className`. That stack contains only web fonts, and Firefox draws `<select>` dropdowns outside the page, where web fonts don't load, so the menu items fell back to serif. `globals.css` also makes `select`/`option`/`optgroup` inherit the font.
 
 ### UI conventions
 - Shared classes are defined in `globals.css` under `@layer components`: `.card`, `.input`, `.label`, `.error-text`, `.btn-primary`, `.btn-secondary`, `.btn-danger`. Reuse them rather than repeating long Tailwind strings.
