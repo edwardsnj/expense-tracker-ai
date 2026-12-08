@@ -7,7 +7,7 @@ Ledgerly: a client-only expense tracker. Next.js 14 App Router, TypeScript (stri
 - **Purpose:** a demo project for a course, not a maintained product. The README says so; keep that notice.
 - **Features:** everything in [Requirements.md](Requirements.md) §3 is implemented.
 - **Build:** `npm run build` passes with no errors or warnings. Production smoke test: `/` and `/expenses` return 200, and unknown routes return 404.
-- **Browser testing:** the app has been tried by hand in Firefox. That found serif text in the filter dropdown menus, now fixed (see "Fonts" below). It hasn't been tested in Chrome, Safari, or on mobile devices. There are no automated tests.
+- **Browser testing:** the app has been tried by hand in Firefox. That found serif text in the filter dropdown menus; the fix has been confirmed in Firefox (see "Fonts" below). It hasn't been tested in Chrome, Safari, or on mobile devices. There are no automated tests.
 - **Repository:** public at https://github.com/edwardsnj/expense-tracker-ai. Branch `main` tracks `origin/main`, and pushes authenticate through the GitHub CLI (`gh auth setup-git`).
 - **Line endings:** `.gitattributes` forces LF for all text files.
 - **Open items:**
