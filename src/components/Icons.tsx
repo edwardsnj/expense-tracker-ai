@@ -96,3 +96,35 @@ export const TagIcon = (p: IconProps) => (
     <path d="M7.5 7.5h.01" />
   </svg>
 );
+
+export const CheckIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="m5 12 5 5 9-10" />
+  </svg>
+);
+
+export const SpinnerIcon = ({ className = "", ...p }: IconProps) => (
+  <svg {...base(p)} className={`animate-spin ${className}`}>
+    <path d="M12 3a9 9 0 1 0 9 9" />
+  </svg>
+);
+
+export const CloudIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.75 4.75 0 0 1-.5 9.5Z" />
+  </svg>
+);
+
+export const ShareIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M12 15V3M7.5 7.5 12 3l4.5 4.5" />
+    <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" />
+  </svg>
+);
+
+export const ClockIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v5l3 2" />
+  </svg>
+);

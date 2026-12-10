@@ -9,9 +9,12 @@ interface ModalProps {
   title: string;
   onClose: () => void;
   children: ReactNode;
+  size?: "md" | "lg" | "xl";
 }
 
-export function Modal({ open, title, onClose, children }: ModalProps) {
+const SIZES = { md: "sm:max-w-lg", lg: "sm:max-w-2xl", xl: "sm:max-w-4xl" };
+
+export function Modal({ open, title, onClose, children, size = "md" }: ModalProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
@@ -46,7 +49,7 @@ export function Modal({ open, title, onClose, children }: ModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-title"
-        className="relative max-h-[92vh] w-full animate-slide-in overflow-y-auto rounded-t-2xl bg-white shadow-xl sm:max-w-lg sm:rounded-2xl"
+        className={`relative max-h-[92vh] w-full animate-slide-in overflow-y-auto rounded-t-2xl bg-white shadow-xl sm:rounded-2xl ${SIZES[size]}`}
       >
         <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
           <h2 id="modal-title" className="text-lg font-semibold text-slate-900">

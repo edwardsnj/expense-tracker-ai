@@ -27,6 +27,7 @@ npm start
 - **Add / edit** in a modal form with validation (amount > 0 with ≤ 2 decimals, no future dates, required description ≤ 120 chars).
 - **Delete** with an *Undo* toast; *Delete all* with a confirmation dialog.
 - **CSV export** of whatever is currently filtered (Excel‑friendly, formula‑injection safe).
+- **Share & export hub** (`/export`, and "Share & export" on the dashboard): report templates (Monthly Summary, Category Analysis, Tax Report, Full Backup), share links with QR codes, automations (scheduled exports), connected apps, and an activity history. Cloud services are **simulated** (see below).
 - Loading skeletons, toasts, error banners for storage failures, responsive layout (sidebar on desktop, bottom nav on mobile), syncing across open tabs.
 
 ## Project structure
@@ -38,9 +39,11 @@ src/
                   SummaryCards, MonthlyChart, CategoryChart, Modal, ConfirmDialog, …
   hooks/          useExpenses (state + localStorage), useToast, useDeleteWithUndo
   lib/            types, formatting, analytics, CSV, storage, sample data
+  lib/cloud/      export templates, serializers, share links, QR encoder, schedules
 ```
 
 ## Notes
 
 - Data lives only in the current browser profile. Clearing site data deletes it — export a CSV for backup.
+- **What's simulated:** connecting Google Sheets, Google Drive, Dropbox, OneDrive and Slack, sending email, and uploads. These run as demo background jobs and send nothing anywhere. **What's real:** downloads, share links (the report is compressed into the URL fragment, so no server is involved), QR codes, "Copy for Sheets" (tab-separated text for pasting), "Open in mail app" (`mailto:`), printing a shared report, and automations, which run while the app is open in a tab and catch up on a missed run at the next launch.
 - Currency is USD (`src/lib/format.ts`); categories are defined in `src/lib/types.ts`.

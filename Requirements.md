@@ -63,6 +63,14 @@ Each expense has:
 - **Export CSV** downloads the currently filtered and sorted expenses as `expenses-YYYY-MM-DD.csv`.
 - Columns: Date, Category, Description, Amount.
 - UTF-8 with a byte-order mark so Excel opens it correctly; cells are escaped against spreadsheet formula injection.
+- *(added)* **Share & export** (`/export`; "Share & export" on the dashboard):
+  - **Templates:** Monthly Summary (this or last month, vs the previous month, insights, largest purchases), Category Analysis (per-category stats and a monthly trend), Tax Report (quarterly totals by category plus itemized list, for a calendar year), Full Backup (all records). Each has a live preview.
+  - **Destinations:** Download (CSV or JSON), Share link, Email, Google Sheets, Google Drive, Dropbox, OneDrive, Slack. Email and the five apps are simulated and labelled "Demo"; downloads and share links are real.
+  - **Share links:** a read-only snapshot at `/share`, carried entirely in the URL fragment; optional expiry (1, 7, 30 days or never); summary-only or with itemized rows; QR code; copy, open and email actions.
+  - **Connected apps:** simulated connect/disconnect, with account and last-sync time.
+  - **Automations:** daily, weekly or monthly runs of a template to email or an app, with time, day, format and retention; quick-start recipes; pause, run now, edit, delete. They run while the app is open and catch up on one missed run at launch.
+  - **Activity:** every export with status, live progress for background jobs, size and record count; Copy for Sheets and Open in mail app where relevant.
+  - **Sync status:** sidebar and mobile-header indicator showing whether expenses changed since the last Full Backup.
 
 ### 3.7 Persistence
 - All expenses are saved to `localStorage` (key `expense-tracker:v1:expenses`) on every change.

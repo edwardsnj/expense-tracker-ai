@@ -12,14 +12,14 @@ import { MonthlyChart } from "@/components/MonthlyChart";
 import { ExpenseList } from "@/components/ExpenseList";
 import { EmptyState } from "@/components/EmptyState";
 import { DashboardSkeleton } from "@/components/Skeleton";
-import { PlusIcon } from "@/components/Icons";
+import { PlusIcon, ShareIcon } from "@/components/Icons";
 import { currentMonthKey, monthlyTotals, previousMonthKey, sortExpenses, sum, totalsByCategory } from "@/lib/analytics";
 import { monthKey } from "@/lib/format";
 import { generateSampleExpenses } from "@/lib/sampleData";
 
 export default function DashboardPage() {
   const { expenses, isLoading, importMany } = useExpenses();
-  const { openAdd, openEdit } = useExpenseModal();
+  const { openAdd, openEdit, openShare } = useExpenseModal();
   const handleDelete = useDeleteWithUndo();
   const toast = useToast();
   const [categoryRange, setCategoryRange] = useState<"month" | "all">("all");
@@ -51,9 +51,14 @@ export default function DashboardPage() {
           <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">Dashboard</h1>
           <p className="mt-1 text-sm text-slate-500">An overview of where your money goes.</p>
         </div>
-        <button type="button" onClick={openAdd} className="btn-primary hidden sm:inline-flex lg:hidden">
-          <PlusIcon width={18} height={18} /> Add expense
-        </button>
+        <div className="flex gap-2">
+          <button type="button" onClick={() => openShare()} disabled={expenses.length === 0} className="btn-secondary">
+            <ShareIcon width={18} height={18} /> Share &amp; export
+          </button>
+          <button type="button" onClick={openAdd} className="btn-primary hidden sm:inline-flex lg:hidden">
+            <PlusIcon width={18} height={18} /> Add expense
+          </button>
+        </div>
       </div>
 
       {expenses.length === 0 ? (
