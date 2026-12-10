@@ -21,6 +21,12 @@ Ledgerly: a client-only expense tracker. Next.js 14 App Router, TypeScript (stri
 - `npm run lint`: lint only.
 - There is no test suite.
 
+## Workflow
+
+- **Make every major change on a new feature branch, never directly on `main`.** Major means a new feature, a refactor, a dependency upgrade, or anything that changes behavior across several files. Branch from an up-to-date `main` with a clean working tree, and name it `feature-<short-description>` (for example `feature-data-export-v1`). If it's unclear whether a change is major, ask.
+- Commit on the feature branch. Before each commit, run `npm run build` (no errors or warnings), and update README.md, Requirements.md and this file on that branch to match the change.
+- Push, open a pull request or merge into `main` only when the owner asks.
+
 ## Environment gotchas (Windows)
 
 - If `node`/`npm` aren't found in a shell that opened before Node was installed, refresh PATH first:
