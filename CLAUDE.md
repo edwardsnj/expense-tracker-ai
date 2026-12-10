@@ -2,13 +2,14 @@
 
 Ledgerly: a client-only expense tracker. Next.js 14 App Router, TypeScript (strict), Tailwind 3. Data lives in `localStorage`; there is no backend. What the app does is in [Requirements.md](Requirements.md); how to run it is in [README.md](README.md).
 
-## Current status (as of 2026-12-08)
+## Current status (as of 2026-12-10)
 
 - **Purpose:** a demo project for a course, not a maintained product. The README says so; keep that notice.
 - **Features:** everything in [Requirements.md](Requirements.md) §3 is implemented.
 - **Build:** `npm run build` passes with no errors or warnings. Production smoke test: `/` and `/expenses` return 200, and unknown routes return 404.
-- **Browser testing:** the app has been tried by hand in Firefox. That found serif text in the filter dropdown menus; the fix has been confirmed in Firefox (see "Fonts" below). On `feature-data-export-v2`, the export drawer was tried in Firefox on 2026-12-10 and worked. It hasn't been tested in Chrome, Safari, or on mobile devices. There are no automated tests.
-- **Repository:** public at https://github.com/edwardsnj/expense-tracker-ai. Branch `main` tracks `origin/main`, and pushes authenticate through the GitHub CLI (`gh auth setup-git`).
+- **Browser testing:** the app has been tried by hand in Firefox. That found serif text in the filter dropdown menus; the fix has been confirmed in Firefox (see "Fonts" below). The export drawer was tried in Firefox on 2026-12-10 and worked, and generated PDFs were rendered with Poppler and checked by eye. It hasn't been tested in Chrome, Safari, or on mobile devices. There are no automated tests.
+- **This branch:** `feature-data-export-v2`, version 2 of three alternative export implementations (v1 simple, v2 advanced local, v3 cloud-style). Each branches from `main`; none is merged. This one replaces the one-click CSV export with an export drawer (CSV, JSON, PDF).
+- **Repository:** public at https://github.com/edwardsnj/expense-tracker-ai. Branch `main` tracks `origin/main`; the three `feature-data-export-v*` branches are pushed and track their remotes. Pushes authenticate through the GitHub CLI (`gh auth setup-git`).
 - **Line endings:** `.gitattributes` forces LF for all text files.
 - **Open items:**
   - The README's course notice doesn't name the course yet.

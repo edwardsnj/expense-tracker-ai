@@ -85,7 +85,7 @@ Each expense has:
   - A banner if stored data can't be read or storage is full or disabled.
   - An error page with **Try again** for unexpected errors.
   - A 404 page for unknown routes.
-- Accessibility: labelled inputs, `aria-invalid` on fields with errors, dialogs that close with Escape and manage focus, keyboard-focusable chart rows.
+- Accessibility: labelled inputs, `aria-invalid` on fields with errors, dialogs that close with Escape and manage focus (the export drawer also keeps Tab focus inside it), keyboard-focusable chart rows.
 - Responsive from phone width up to desktop.
 
 ## 5. Technical requirements
@@ -97,6 +97,7 @@ Each expense has:
 | Styling | Tailwind CSS 3.4 |
 | State | React hooks and context (`useExpenses`, `useToast`, `useDeleteWithUndo`) |
 | Charts | Hand-built SVG/CSS, with no chart library |
+| PDF export | Hand-written PDF writer (standard Helvetica fonts, no library); characters outside Windows-1252, such as emoji, print as `?` |
 | Date picker | Native `<input type="date">` |
 | Currency | `Intl.NumberFormat`, USD |
 | Runtime dependencies | `next`, `react`, `react-dom` only |

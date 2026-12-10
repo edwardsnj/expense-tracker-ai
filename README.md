@@ -34,8 +34,10 @@ npm start
 ```
 src/
   app/            layout, dashboard (page.tsx), expenses/page.tsx, error & 404 pages
-  components/     AppShell (nav + add/edit modal), ExpenseForm, ExpenseList, ExpenseFilters,
-                  SummaryCards, MonthlyChart, CategoryChart, Modal, ConfirmDialog, …
+  components/     AppShell (nav, add/edit modal, export drawer), ExpenseForm, ExpenseList,
+                  ExpenseFilters, SummaryCards, MonthlyChart, CategoryChart, Modal, Drawer,
+                  ConfirmDialog, …
+  components/export/  ExportDrawer, ExportOptionsPanel, ExportPreview
   hooks/          useExpenses (state + localStorage), useToast, useDeleteWithUndo
   lib/            types, formatting, analytics, CSV, storage, sample data
   lib/export/     export formats (CSV, JSON, hand-written PDF), selection and validation
