@@ -34,16 +34,19 @@ npm start
 
 ```
 src/
-  app/            layout, dashboard (page.tsx), expenses/page.tsx, error & 404 pages
-  components/     AppShell (nav + add/edit modal), ExpenseForm, ExpenseList, ExpenseFilters,
+  app/            layout, dashboard (page.tsx), expenses/page.tsx, export/page.tsx (Share & export hub),
+                  share/page.tsx (read-only share-link viewer), error & 404 pages
+  components/     AppShell (nav, add/edit modal, Share & export composer), ExpenseForm, ExpenseList, ExpenseFilters,
                   SummaryCards, MonthlyChart, CategoryChart, Modal, ConfirmDialog, …
-  hooks/          useExpenses (state + localStorage), useToast, useDeleteWithUndo
+  components/cloud/  ExportComposer, ReportView, ShareResult, ScheduleDialog, ConnectPanel, QR code, sync badge
+  hooks/          useExpenses (state + localStorage), useCloud (export settings, jobs, scheduler), useToast,
+                  useDeleteWithUndo
   lib/            types, formatting, analytics, CSV, storage, sample data
   lib/cloud/      export templates, serializers, share links, QR encoder, schedules
 ```
 
 ## Notes
 
-- Data lives only in the current browser profile. Clearing site data deletes it — export a CSV for backup.
+- Data lives only in the current browser profile. Clearing site data deletes it — export a CSV, or a Full Backup as JSON, for backup.
 - **What's simulated:** connecting Google Sheets, Google Drive, Dropbox, OneDrive and Slack, sending email, and uploads. These run as demo background jobs and send nothing anywhere. **What's real:** downloads, share links (the report is compressed into the URL fragment, so no server is involved), QR codes, "Copy for Sheets" (tab-separated text for pasting), "Open in mail app" (`mailto:`), printing a shared report, and automations, which run while the app is open in a tab and catch up on a missed run at the next launch.
 - Currency is USD (`src/lib/format.ts`); categories are defined in `src/lib/types.ts`.

@@ -76,13 +76,14 @@ Each expense has:
 - All expenses are saved to `localStorage` (key `expense-tracker:v1:expenses`) on every change.
 - Stored data is validated on load; invalid records are skipped.
 - *(added)* Changes in one browser tab appear in other open tabs.
+- *(added)* Share & export settings (connected apps, automations, shared links, history) are saved separately under `ledgerly-cloud:v1`.
 
 ### 3.8 Onboarding *(added)*
 - An empty dashboard offers **Load sample data**, which generates about 5 months of realistic sample expenses.
 
 ## 4. User experience and design
 - Clean, professional look: indigo brand color, slate neutrals, Inter font.
-- Navigation: a sidebar on desktop; a bottom bar with Dashboard, a raised + button, and Expenses on mobile.
+- Navigation: a sidebar on desktop (Dashboard, Expenses, Share & export, plus a backup-status indicator); a bottom bar with Dashboard, a raised + button, and Expenses on mobile, with the backup-status icon in the mobile header linking to Share & export.
 - Category colors come from a palette checked for colorblind accessibility and are used consistently in badges and charts.
 - Visual feedback: toasts for success, error, and info; hover states; disabled and saving states on buttons.
 - Loading states: skeleton placeholders while data loads from storage.
@@ -100,7 +101,8 @@ Each expense has:
 | Framework | Next.js 14.2.35 (App Router) — upgraded from 14.2.18 for a security patch |
 | Language | TypeScript, strict mode |
 | Styling | Tailwind CSS 3.4 |
-| State | React hooks and context (`useExpenses`, `useToast`, `useDeleteWithUndo`) |
+| State | React hooks and context (`useExpenses`, `useCloud`, `useToast`, `useDeleteWithUndo`) |
+| Share links and QR | URL-fragment payloads compressed with the browser's `CompressionStream`; hand-written QR encoder, no library |
 | Charts | Hand-built SVG/CSS, with no chart library |
 | Date picker | Native `<input type="date">` |
 | Currency | `Intl.NumberFormat`, USD |
@@ -109,6 +111,8 @@ Each expense has:
 
 ## 6. Out of scope
 - User accounts, a backend, or syncing across devices.
+- Real connections to email or third-party services: Share & export simulates them, clearly labelled as a demo.
+- Running automations while no app tab is open.
 - Multiple currencies or editable categories.
 - Budgets, recurring expenses, or CSV import.
 
