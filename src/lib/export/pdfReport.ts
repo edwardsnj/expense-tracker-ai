@@ -56,7 +56,7 @@ export function buildPdfReport({ rows, options, summary, generatedAt }: ExportCo
   const tiles: [string, string][] = [
     ["Records", summary.count.toLocaleString("en-US")],
     ["Total", formatCurrency(summary.total)],
-    ["Average", formatCurrency(summary.average)],
+    ["Average", summary.count ? formatCurrency(summary.average) : "—"],
     ["Date span", summary.earliest ? `${formatDate(summary.earliest)} – ${formatDate(summary.latest!)}` : "—"],
   ];
   const gap = 8;

@@ -70,7 +70,7 @@ Ledgerly: a client-only expense tracker. Next.js 14 App Router, TypeScript (stri
 ### Export
 - `lib/export/index.ts` holds a registry of formats (`EXPORT_FORMATS`: CSV, JSON, PDF). Each spec has a `build(ctx)`; add a format by adding a spec, not by branching in the UI.
 - `selection.ts` does filtering (reusing `filterExpenses`/`sortExpenses`), the summary, date presets, filename sanitizing and validation.
-- The PDF is written by hand in `pdf.ts` (no library; see "Dependencies"). It uses the standard Helvetica fonts with WinAnsiEncoding, so nothing is embedded; characters outside WinAnsi (emoji, CJK) print as `?`. Text widths come from the Helvetica AFM tables in that file, which is how amounts are right-aligned and descriptions truncated. `pdfReport.ts` does the page layout.
+- The PDF is written by hand in `pdf.ts` (no library; see "Dependencies"). It uses the standard Helvetica fonts with WinAnsiEncoding, so nothing is embedded; characters outside WinAnsi (emoji, CJK) print as `?`. Text widths come from the Helvetica AFM tables in that file, which is how amounts are right-aligned and descriptions truncated. `pdfReport.ts` does the page layout. To check the output, render pages with Poppler (installed via winget): `pdftoppm -r 90 -png report.pdf page`; `pdfinfo` checks the file structure. Poppler's "No display font for 'Symbol'" warnings come from its Windows font setup, not from our PDFs.
 - UI: `components/Drawer.tsx` (generic side panel with focus trap) and `components/export/`. AppShell mounts `ExportDrawer` only while it is open, and keys it so every opening starts fresh. The Expenses page passes its current filters and sort as the preset.
 
 ### Dependencies

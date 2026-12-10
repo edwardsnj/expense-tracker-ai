@@ -192,5 +192,8 @@ export class PdfDocument {
 
 function pdfDate(d: Date): string {
   const p = (v: number) => String(v).padStart(2, "0");
-  return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
+  // getTimezoneOffset() is minutes *behind* UTC, so its sign is the opposite of the PDF offset.
+  const offset = -d.getTimezoneOffset();
+  const zone = offset === 0 ? "Z" : `${offset > 0 ? "+" : "-"}${p(Math.floor(Math.abs(offset) / 60))}'${p(Math.abs(offset) % 60)}'`;
+  return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}${zone}`;
 }
