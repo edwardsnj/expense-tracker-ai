@@ -16,6 +16,7 @@ import { PlusIcon } from "@/components/Icons";
 import { currentMonthKey, monthlyTotals, previousMonthKey, sortExpenses, sum, totalsByCategory } from "@/lib/analytics";
 import { monthKey } from "@/lib/format";
 import { generateSampleExpenses } from "@/lib/sampleData";
+import { downloadCsv } from "@/lib/csv";
 
 export default function DashboardPage() {
   const { expenses, isLoading, importMany } = useExpenses();
@@ -51,9 +52,19 @@ export default function DashboardPage() {
           <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">Dashboard</h1>
           <p className="mt-1 text-sm text-slate-500">An overview of where your money goes.</p>
         </div>
-        <button type="button" onClick={openAdd} className="btn-primary hidden sm:inline-flex lg:hidden">
-          <PlusIcon width={18} height={18} /> Add expense
-        </button>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={() => downloadCsv(sortExpenses(expenses, "date-desc"))}
+            disabled={expenses.length === 0}
+            className="btn-secondary"
+          >
+            Export Data
+          </button>
+          <button type="button" onClick={openAdd} className="btn-primary hidden sm:inline-flex lg:hidden">
+            <PlusIcon width={18} height={18} /> Add expense
+          </button>
+        </div>
       </div>
 
       {expenses.length === 0 ? (
