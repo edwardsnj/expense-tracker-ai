@@ -60,7 +60,10 @@ Each expense has:
 - **Recent expenses**: the latest 6, with edit/delete and a link to the full list.
 
 ### 3.6 Export
-- **Export CSV** downloads the currently filtered and sorted expenses as `expenses-YYYY-MM-DD.csv`.
+- **Export data** (dashboard) and **Export…** (Expenses page) open an export drawer. From the Expenses page it starts with the list's current filters and sort.
+- Formats: CSV, JSON (full records plus export metadata), and PDF (report with summary, category breakdown and paginated table).
+- Options: date range with presets, category selection (with per-category counts), description/amount search, sort order, and a filename (suggested from the date range until edited; illegal characters removed).
+- A summary (records, total, average, date span, category split) and a preview (table, or raw text for CSV/JSON) update as options change. Export is disabled, with a reason, when nothing matches or an option is invalid. The button shows a busy state while the file is generated.
 - Columns: Date, Category, Description, Amount.
 - UTF-8 with a byte-order mark so Excel opens it correctly; cells are escaped against spreadsheet formula injection.
 

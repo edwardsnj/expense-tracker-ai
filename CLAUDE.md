@@ -31,9 +31,9 @@ Ledgerly: a client-only expense tracker. Next.js 14 App Router, TypeScript (stri
 
 - `src/app/`: routes `/` (dashboard) and `/expenses`, plus `error.tsx` and `not-found.tsx`. Both pages are `"use client"` because everything depends on `localStorage`.
 - `src/components/Providers.tsx` nests the providers: `ToastProvider` → `ExpensesProvider` → `AppShell`. `layout.tsx` stays a server component (it exports `metadata`/`viewport`).
-- `src/components/AppShell.tsx` owns the navigation **and the single add/edit modal**. Open it from any page with `useExpenseModal()` (`openAdd()`, `openEdit(expense)`). Don't add per-page modals.
+- `src/components/AppShell.tsx` owns the navigation, **the single add/edit modal and the export drawer**. Open them from any page with `useExpenseModal()` (`openAdd()`, `openEdit(expense)`, `openExport(preset?)`). Don't add per-page modals.
 - `src/hooks/useExpenses.tsx` is the only place that reads or writes storage. Components call its CRUD methods and never touch `localStorage` directly.
-- `src/lib/` is pure logic with no React: `analytics.ts` (filter/sort/totals), `format.ts` (currency and dates), `csv.ts`, `storage.ts`, `sampleData.ts`, `types.ts`, `categories.ts`.
+- `src/lib/` is pure logic with no React: `analytics.ts` (filter/sort/totals), `format.ts` (currency and dates), `csv.ts`, `storage.ts`, `sampleData.ts`, `types.ts`, `categories.ts`, and `export/` (see "Export" below).
 
 ## Non-obvious decisions
 
@@ -65,7 +65,13 @@ Ledgerly: a client-only expense tracker. Next.js 14 App Router, TypeScript (stri
 
 ### Validation and export
 - The form's validation rules are in `validate()` in `ExpenseForm.tsx`. The amount input strips everything except digits and `.`, and the regex allows at most 2 decimal places.
-- CSV export writes a UTF-8 byte-order mark (for Excel) and prefixes cells that start with `= + - @` with `'` to block formula injection. Export uses the **filtered and sorted** list, not all expenses.
+- CSV export writes a UTF-8 byte-order mark (for Excel) and prefixes cells that start with `= + - @` with `'` to block formula injection.
+
+### Export
+- `lib/export/index.ts` holds a registry of formats (`EXPORT_FORMATS`: CSV, JSON, PDF). Each spec has a `build(ctx)`; add a format by adding a spec, not by branching in the UI.
+- `selection.ts` does filtering (reusing `filterExpenses`/`sortExpenses`), the summary, date presets, filename sanitizing and validation.
+- The PDF is written by hand in `pdf.ts` (no library; see "Dependencies"). It uses the standard Helvetica fonts with WinAnsiEncoding, so nothing is embedded; characters outside WinAnsi (emoji, CJK) print as `?`. Text widths come from the Helvetica AFM tables in that file, which is how amounts are right-aligned and descriptions truncated. `pdfReport.ts` does the page layout.
+- UI: `components/Drawer.tsx` (generic side panel with focus trap) and `components/export/`. AppShell mounts `ExportDrawer` only while it is open, and keys it so every opening starts fresh. The Expenses page passes its current filters and sort as the preset.
 
 ### Dependencies
 - Versions are pinned exactly. `next` and `eslint-config-next` are at 14.2.35, upgraded from 14.2.18 for a security advisory; keep the two in sync.

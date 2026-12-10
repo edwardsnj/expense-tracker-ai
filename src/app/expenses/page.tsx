@@ -12,13 +12,13 @@ import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { ListSkeleton } from "@/components/Skeleton";
 import { DownloadIcon, PlusIcon, TrashIcon } from "@/components/Icons";
 import { filterExpenses, sortExpenses, sum } from "@/lib/analytics";
-import { downloadCsv } from "@/lib/csv";
+import { CATEGORIES } from "@/lib/types";
 import { formatCurrency } from "@/lib/format";
 import type { ExpenseFilters as Filters, SortKey } from "@/lib/types";
 
 export default function ExpensesPage() {
   const { expenses, isLoading, clearAll } = useExpenses();
-  const { openAdd, openEdit } = useExpenseModal();
+  const { openAdd, openEdit, openExport } = useExpenseModal();
   const handleDelete = useDeleteWithUndo();
   const toast = useToast();
   const [filters, setFilters] = useState<Filters>(EMPTY_FILTERS);
@@ -28,19 +28,15 @@ export default function ExpensesPage() {
   const visible = useMemo(() => sortExpenses(filterExpenses(expenses, filters), sort), [expenses, filters, sort]);
   const visibleTotal = useMemo(() => sum(visible), [visible]);
 
-  const handleExport = () => {
-    if (visible.length === 0) {
-      toast("Nothing to export with the current filters", { variant: "error" });
-      return;
-    }
-    try {
-      downloadCsv(visible);
-      toast(`Exported ${visible.length} expense${visible.length === 1 ? "" : "s"} to CSV`);
-    } catch (err) {
-      console.error(err);
-      toast("Export failed. Please try again.", { variant: "error" });
-    }
-  };
+  // Start the export from what the list is showing; the drawer can widen it.
+  const handleExport = () =>
+    openExport({
+      from: filters.from,
+      to: filters.to,
+      categories: filters.category === "All" ? [...CATEGORIES] : [filters.category],
+      search: filters.search,
+      sort,
+    });
 
   return (
     <div className="space-y-6">
@@ -51,7 +47,7 @@ export default function ExpensesPage() {
         </div>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={handleExport} disabled={isLoading || expenses.length === 0} className="btn-secondary">
-            <DownloadIcon width={18} height={18} /> Export CSV
+            <DownloadIcon width={18} height={18} /> Export…
           </button>
           <button type="button" onClick={openAdd} className="btn-primary hidden sm:inline-flex lg:hidden">
             <PlusIcon width={18} height={18} /> Add expense

@@ -96,3 +96,22 @@ export const TagIcon = (p: IconProps) => (
     <path d="M7.5 7.5h.01" />
   </svg>
 );
+
+export const CheckIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="m5 12 5 5 9-10" />
+  </svg>
+);
+
+export const FileTextIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" />
+    <path d="M14 3v5h5M9 13h6M9 17h6" />
+  </svg>
+);
+
+export const SpinnerIcon = ({ className = "", ...p }: IconProps) => (
+  <svg {...base(p)} className={`animate-spin ${className}`}>
+    <path d="M12 3a9 9 0 1 0 9 9" />
+  </svg>
+);

@@ -9,12 +9,15 @@ import { useExpenses } from "@/hooks/useExpenses";
 import { useToast } from "@/hooks/useToast";
 import { formatCurrency } from "@/lib/format";
 import { ExpenseForm } from "./ExpenseForm";
+import { ExportDrawer, type ExportPreset } from "./export/ExportDrawer";
 import { Modal } from "./Modal";
 import { DashboardIcon, ListIcon, PlusIcon, WalletIcon } from "./Icons";
 
 interface ExpenseModalContextValue {
   openAdd: () => void;
   openEdit: (expense: Expense) => void;
+  /** Open the export drawer, optionally pre-filled (e.g. from the current list filters). */
+  openExport: (preset?: ExportPreset) => void;
 }
 
 const ExpenseModalContext = createContext<ExpenseModalContextValue | null>(null);
@@ -39,6 +42,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   const openAdd = useCallback(() => setModal((m) => ({ open: true, editing: undefined, key: m.key + 1 })), []);
   const openEdit = useCallback((expense: Expense) => setModal((m) => ({ open: true, editing: expense, key: m.key + 1 })), []);
   const close = useCallback(() => setModal((m) => ({ ...m, open: false })), []);
+  const [exporter, setExporter] = useState<{ open: boolean; preset?: ExportPreset; key: number }>({ open: false, key: 0 });
+  const openExport = useCallback((preset?: ExportPreset) => setExporter((d) => ({ open: true, preset, key: d.key + 1 })), []);
+  const closeExport = useCallback(() => setExporter((d) => ({ ...d, open: false })), []);
 
   const handleSubmit = (input: ExpenseInput) => {
     if (modal.editing) {
@@ -52,7 +58,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   };
 
   return (
-    <ExpenseModalContext.Provider value={{ openAdd, openEdit }}>
+    <ExpenseModalContext.Provider value={{ openAdd, openEdit, openExport }}>
       <div className="min-h-screen lg:flex">
         {/* Desktop sidebar */}
         <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-200 bg-white px-4 py-6 lg:flex lg:sticky lg:top-0 lg:h-screen">
@@ -129,6 +135,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <Modal open={modal.open} title={modal.editing ? "Edit expense" : "Add expense"} onClose={close}>
         <ExpenseForm key={modal.key} initial={modal.editing} onSubmit={handleSubmit} onCancel={close} />
       </Modal>
+      {exporter.open && <ExportDrawer key={exporter.key} open initial={exporter.preset} onClose={closeExport} />}
     </ExpenseModalContext.Provider>
   );
 }

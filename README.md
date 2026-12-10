@@ -26,7 +26,7 @@ npm start
 - **Expenses page** — search, category filter, date range (with presets: This month, Last month, Last 30 days, This year), sorting, running total of the filtered set.
 - **Add / edit** in a modal form with validation (amount > 0 with ≤ 2 decimals, no future dates, required description ≤ 120 chars).
 - **Delete** with an *Undo* toast; *Delete all* with a confirmation dialog.
-- **CSV export** of whatever is currently filtered (Excel‑friendly, formula‑injection safe).
+- **Export drawer** (dashboard and Expenses page): CSV, JSON or PDF report, with date‑range presets, category and text filters, sort order, custom filename, a live summary and a preview of exactly what will be exported. CSV is Excel‑friendly and formula‑injection safe.
 - Loading skeletons, toasts, error banners for storage failures, responsive layout (sidebar on desktop, bottom nav on mobile), syncing across open tabs.
 
 ## Project structure
@@ -38,9 +38,10 @@ src/
                   SummaryCards, MonthlyChart, CategoryChart, Modal, ConfirmDialog, …
   hooks/          useExpenses (state + localStorage), useToast, useDeleteWithUndo
   lib/            types, formatting, analytics, CSV, storage, sample data
+  lib/export/     export formats (CSV, JSON, hand-written PDF), selection and validation
 ```
 
 ## Notes
 
-- Data lives only in the current browser profile. Clearing site data deletes it — export a CSV for backup.
+- Data lives only in the current browser profile. Clearing site data deletes it — export a CSV or JSON file for backup.
 - Currency is USD (`src/lib/format.ts`); categories are defined in `src/lib/types.ts`.
