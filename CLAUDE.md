@@ -2,13 +2,14 @@
 
 Ledgerly: a client-only expense tracker. Next.js 14 App Router, TypeScript (strict), Tailwind 3. Data lives in `localStorage`; there is no backend. What the app does is in [Requirements.md](Requirements.md); how to run it is in [README.md](README.md).
 
-## Current status (as of 2026-12-08)
+## Current status (as of 2026-12-10)
 
 - **Purpose:** a demo project for a course, not a maintained product. The README says so; keep that notice.
 - **Features:** everything in [Requirements.md](Requirements.md) §3 is implemented.
 - **Build:** `npm run build` passes with no errors or warnings. Production smoke test: `/` and `/expenses` return 200, and unknown routes return 404.
-- **Browser testing:** the app has been tried by hand in Firefox. That found serif text in the filter dropdown menus; the fix has been confirmed in Firefox (see "Fonts" below). It hasn't been tested in Chrome, Safari, or on mobile devices. There are no automated tests.
-- **Repository:** public at https://github.com/edwardsnj/expense-tracker-ai. Branch `main` tracks `origin/main`, and pushes authenticate through the GitHub CLI (`gh auth setup-git`).
+- **Browser testing:** the app has been tried by hand in Firefox. That found serif text in the filter dropdown menus; the fix has been confirmed in Firefox (see "Fonts" below). The dashboard "Export Data" button was tried by the owner on the dev server on 2026-12-10 and worked. It hasn't been tested in Chrome, Safari, or on mobile devices. There are no automated tests.
+- **This branch:** `feature-data-export-v1`, version 1 of three alternative export implementations (v1 simple, v2 advanced local, v3 cloud-style). Each branches from `main`; none is merged. This one adds an "Export Data" button to the dashboard.
+- **Repository:** public at https://github.com/edwardsnj/expense-tracker-ai. Branch `main` tracks `origin/main`; the three `feature-data-export-v*` branches are pushed and track their remotes. Pushes authenticate through the GitHub CLI (`gh auth setup-git`).
 - **Line endings:** `.gitattributes` forces LF for all text files.
 - **Open items:**
   - The README's course notice doesn't name the course yet.
@@ -65,7 +66,7 @@ Ledgerly: a client-only expense tracker. Next.js 14 App Router, TypeScript (stri
 
 ### Validation and export
 - The form's validation rules are in `validate()` in `ExpenseForm.tsx`. The amount input strips everything except digits and `.`, and the regex allows at most 2 decimal places.
-- CSV export writes a UTF-8 byte-order mark (for Excel) and prefixes cells that start with `= + - @` with `'` to block formula injection. Export uses the **filtered and sorted** list, not all expenses.
+- CSV export writes a UTF-8 byte-order mark (for Excel) and prefixes cells that start with `= + - @` with `'` to block formula injection. Both exports call `downloadCsv()` and share its columns: Date, Category, Amount, Description. The Expenses page exports the **filtered and sorted** list; the dashboard's "Export Data" button exports **all** expenses, newest first, and is disabled when there are none.
 
 ### Dependencies
 - Versions are pinned exactly. `next` and `eslint-config-next` are at 14.2.35, upgraded from 14.2.18 for a security advisory; keep the two in sync.

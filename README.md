@@ -26,7 +26,7 @@ npm start
 - **Expenses page** — search, category filter, date range (with presets: This month, Last month, Last 30 days, This year), sorting, running total of the filtered set.
 - **Add / edit** in a modal form with validation (amount > 0 with ≤ 2 decimals, no future dates, required description ≤ 120 chars).
 - **Delete** with an *Undo* toast; *Delete all* with a confirmation dialog.
-- **CSV export** of whatever is currently filtered (Excel‑friendly, formula‑injection safe).
+- **CSV export**: *Export Data* on the dashboard downloads all expenses; *Export CSV* on the Expenses page downloads whatever is currently filtered. Columns: Date, Category, Amount, Description (Excel‑friendly, formula‑injection safe).
 - Loading skeletons, toasts, error banners for storage failures, responsive layout (sidebar on desktop, bottom nav on mobile), syncing across open tabs.
 
 ## Project structure

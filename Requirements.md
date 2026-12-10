@@ -60,8 +60,9 @@ Each expense has:
 - **Recent expenses**: the latest 6, with edit/delete and a link to the full list.
 
 ### 3.6 Export
-- **Export CSV** downloads the currently filtered and sorted expenses as `expenses-YYYY-MM-DD.csv`.
-- Columns: Date, Category, Description, Amount.
+- **Export CSV** (Expenses page) downloads the currently filtered and sorted expenses as `expenses-YYYY-MM-DD.csv`.
+- *(added)* **Export Data** (dashboard header) downloads all expenses, newest first, to the same file name. It is disabled when there are no expenses.
+- Columns: Date, Category, Amount, Description.
 - UTF-8 with a byte-order mark so Excel opens it correctly; cells are escaped against spreadsheet formula injection.
 
 ### 3.7 Persistence
