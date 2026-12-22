@@ -1,0 +1,70 @@
+# Export your expenses
+
+Save a copy of all your expenses as a file you can open in Excel or another spreadsheet app.
+
+The **Export Data** button is at the top of the **Dashboard**. It saves every expense you've recorded, newest first. Exporting doesn't change or delete anything in Ledgerly.
+
+> **[Screenshot: the top of the Dashboard, with the Export Data button highlighted]**
+
+## Export all your expenses
+
+1. Open **Dashboard** from the menu. The menu is on the left on a wide screen and along the bottom on a small one.
+2. Select **Export Data**.
+3. If your browser asks, choose where to save the file. Otherwise, look in your browser's usual downloads folder.
+
+The file is named with today's date, such as `expenses-2026-12-22.csv`.
+
+> **[Screenshot: the browser's download notice showing the expenses file]**
+
+Ledgerly doesn't show a message when the export finishes, so check your browser's downloads.
+
+## Open the file
+
+1. Find the file in your downloads.
+2. Open it with your spreadsheet app.
+
+You'll see one row per expense, with these columns:
+
+| Column | Example |
+|---|---|
+| Date | 2026-12-08 |
+| Category | Food |
+| Amount | 12.50 (US dollars) |
+| Description | Team lunch |
+
+Your spreadsheet app may display dates and amounts in its own style.
+
+> **[Screenshot: the exported file open in a spreadsheet, showing the four columns]**
+
+## Export only some expenses
+
+**Export Data** always saves everything. To save only part of your list:
+
+1. Open **Expenses** from the menu.
+2. Use the search box and filters until the list shows what you want.
+3. Select **Export CSV**.
+
+The file contains the expenses that match your filters, in the order you've sorted them. This includes any you'd need **Show more** to see.
+
+> **[Screenshot: the Expenses page with a filter applied and the Export CSV button highlighted]**
+
+## Common problems
+
+**The Export Data button is faded and won't respond.**
+There are no expenses to export. Add one with **Add expense** first.
+
+**I selected the button and nothing seemed to happen.**
+Check your browser's downloads list and whether it is blocking downloads. Then try again.
+
+**Some of my expenses are missing.**
+Ledgerly keeps expenses only in the browser where you entered them. Export from that same browser and device.
+
+**A description starts with an extra apostrophe (').**
+Ledgerly adds it when a description begins with a symbol such as =, +, - or @, so your spreadsheet doesn't treat the text as a formula. You can delete it.
+
+**Can I load the file back into Ledgerly?**
+No. Ledgerly can't import files, so the export is only for your own records.
+
+---
+
+For technical details, see the [developer guide](../dev/data-export-v1.md).
