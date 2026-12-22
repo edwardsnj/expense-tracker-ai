@@ -105,4 +105,6 @@ The two buttons behave differently:
 
 ## Testing
 
-There are no automated tests. CLAUDE.md records that the owner tried the button on the dev server on 2026-12-10 and it worked. The app hasn't been tested in Chrome, Safari or on mobile devices.
+There are no automated tests. CLAUDE.md records that the owner tried the button on the dev server on 2026-12-10 and it worked. On 2026-12-22, a production build was run in headless Chrome to take the user guide's screenshots. **Export Data** downloaded all 149 sample expenses, and the file opened in Excel with the right columns. Excel's default column width was too narrow for the dates, so they showed as `########` until the column was widened.
+
+The feature hasn't been tested in Safari or on mobile devices.

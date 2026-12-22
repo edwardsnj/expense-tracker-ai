@@ -4,7 +4,9 @@ Save a copy of all your expenses as a file you can open in Excel or another spre
 
 The **Export Data** button is at the top of the **Dashboard**. It saves every expense you've recorded, newest first. Exporting doesn't change or delete anything in Ledgerly.
 
-> **[Screenshot: the top of the Dashboard, with the Export Data button highlighted]**
+![The Dashboard, with the Export Data button outlined in red at the top right](images/data-export-v1/dashboard-export-data.png)
+
+*The screenshots use sample data. The red outlines aren't part of the app.*
 
 ## Export all your expenses
 
@@ -14,9 +16,9 @@ The **Export Data** button is at the top of the **Dashboard**. It saves every ex
 
 The file is named with today's date, such as `expenses-2026-12-22.csv`.
 
-> **[Screenshot: the browser's download notice showing the expenses file]**
+Ledgerly doesn't show a message when the export finishes, so check your browser's downloads. In Chrome, the list looks like this:
 
-Ledgerly doesn't show a message when the export finishes, so check your browser's downloads.
+![Chrome's download history, listing the file expenses-2026-12-22.csv](images/data-export-v1/downloads-list.png)
 
 ## Open the file
 
@@ -32,9 +34,11 @@ You'll see one row per expense, with these columns:
 | Amount | 12.50 (US dollars) |
 | Description | Team lunch |
 
-Your spreadsheet app may display dates and amounts in its own style.
+Your spreadsheet app may display dates and amounts in its own style. For example, Excel can show 45.00 as 45.
 
-> **[Screenshot: the exported file open in a spreadsheet, showing the four columns]**
+![The first rows of an exported file in Excel, with Date, Category, Amount and Description columns](images/data-export-v1/spreadsheet.png)
+
+*The start of an exported file in Excel, with the columns widened to fit.*
 
 ## Export only some expenses
 
@@ -46,7 +50,7 @@ Your spreadsheet app may display dates and amounts in its own style.
 
 The file contains the expenses that match your filters, in the order you've sorted them. This includes any you'd need **Show more** to see.
 
-> **[Screenshot: the Expenses page with a filter applied and the Export CSV button highlighted]**
+![The Expenses page filtered to Food, with the Export CSV button outlined in red at the top right](images/data-export-v1/expenses-export-csv.png)
 
 ## Common problems
 
@@ -58,6 +62,9 @@ Check your browser's downloads list and whether it is blocking downloads. Then t
 
 **Some of my expenses are missing.**
 Ledgerly keeps expenses only in the browser where you entered them. Export from that same browser and device.
+
+**The Date column shows ######## in Excel.**
+The column is too narrow to show the dates. Double-click the line between the A and B column headings to widen it.
 
 **A description starts with an extra apostrophe (').**
 Ledgerly adds it when a description begins with a symbol such as =, +, - or @, so your spreadsheet doesn't treat the text as a formula. You can delete it.
